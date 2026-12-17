@@ -2,306 +2,397 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NEXAI | هوش مصنوعی پیشرفته</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>NEXAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn', 'Segoe UI', sans-serif; -webkit-tap-highlight-color:transparent; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn', sans-serif; -webkit-tap-highlight-color:transparent; }
   
   :root {
-    --bg-main: #0a1428;
-    --bg-sidebar: #060d1f;
-    --bg-chat: #0f1b33;
-    --bg-input: #1a2a47;
-    --bg-hover: #16243d;
-    --bg-message-ai: #132238;
-    --border: #1e2f4d;
-    --border-light: #2a3f63;
-    --text-primary: #e8eef7;
-    --text-secondary: #8b9bb8;
-    --text-muted: #5a6b87;
-    --accent: #4a9eff;
-    --accent-hover: #3b8ae8;
-    --accent-glow: rgba(74, 158, 255, 0.15);
-    --gradient-2: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    --bg-app: #0d1117;
+    --bg-sidebar: #161b22;
+    --bg-surface: #1c2331;
+    --bg-hover: #262f40;
+    --bg-user-bubble: #1e3264;
+    --bg-chip: #242c3d;
+    --border: rgba(255,255,255,0.08);
+    --border-focus: rgba(74,158,255,0.55);
+    --text-main: #eceff4;
+    --text-sub: #9aa7bd;
+    --text-muted: #647086;
+    --accent: #3b82f6;
+    --accent-disabled: #2a3242;
+    --trans: all 0.22s cubic-bezier(0.22,1,0.36,1);
   }
   
-  html, body { height: 100%; overflow: hidden; }
-  body { background: var(--bg-main); color: var(--text-primary); display: flex; }
+  html, body { height:100%; overflow:hidden; background:var(--bg-app); }
+  body { color:var(--text-main); display:flex; font-size:14.5px; }
   
-  /* بک‌دراپ موبایل */
   .sidebar-backdrop {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.6); backdrop-filter: blur(3px);
-    z-index: 998; animation: fadeIn 0.2s ease;
+    position:fixed; inset:0; background:rgba(0,0,0,0.65);
+    z-index:90; opacity:0; pointer-events:none; transition:opacity 0.25s;
   }
-  .sidebar-backdrop.active { display: block; }
-  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .sidebar-backdrop.active { opacity:1; pointer-events:auto; }
   
-  /* سایدبار */
   .sidebar {
-    width: 280px; background: var(--bg-sidebar);
-    border-left: 1px solid var(--border);
-    display: flex; flex-direction: column;
-    position: relative; z-index: 999;
-    transition: transform 0.3s ease, width 0.3s ease;
-    flex-shrink: 0;
+    width:276px; background:var(--bg-sidebar);
+    border-left:1px solid var(--border);
+    display:flex; flex-direction:column;
+    position:relative; z-index:100; flex-shrink:0;
+    transition:transform 0.3s cubic-bezier(0.22,1,0.36,1);
   }
-  .sidebar-header {
-    padding: 16px; display: flex; align-items: center;
-    justify-content: space-between; border-bottom: 1px solid var(--border);
+  
+  .sidebar-top {
+    padding:16px 16px 10px;
+    display:flex; align-items:center; justify-content:space-between;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
-  .brand-logo {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: var(--gradient-2); display: flex; align-items: center; justify-content: center;
-    font-size: 18px; box-shadow: 0 0 20px rgba(37,99,235,0.5);
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; color:#fff; }
+  .brand-badge {
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(37,99,235,0.4);
   }
-  .brand-text {
-    background: linear-gradient(135deg, #60a5fa, #3b82f6);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  .brand-badge svg { width:17px; height:17px; }
+  
+  .icon-circle-btn {
+    width:36px; height:36px; border-radius:50%;
+    background:var(--bg-surface); border:1px solid var(--border);
+    color:var(--text-main); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:var(--trans);
   }
-  .close-sidebar-btn {
-    background: transparent; border: none; color: var(--text-secondary);
-    font-size: 20px; cursor: pointer; padding: 6px; border-radius: 6px;
-    display: none;
+  .icon-circle-btn svg { width:17px; height:17px; }
+  .close-sidebar-btn { display:none; }
+  
+  .sidebar-section-label {
+    padding:12px 18px 6px; font-size:11px; color:var(--text-muted); font-weight:600;
   }
-  .new-chat-btn {
-    margin: 16px; padding: 12px 16px; background: transparent;
-    border: 1px solid var(--border-light); border-radius: 10px;
-    color: var(--text-primary); font-family: inherit; font-size: 14px;
-    font-weight: 500; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    transition: all 0.2s;
-  }
-  .new-chat-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
-  .sidebar-section-title {
-    padding: 12px 20px 8px; font-size: 11px;
-    font-weight: 600; color: var(--text-muted); letter-spacing: 1px;
-  }
-  .chat-list { flex: 1; overflow-y: auto; padding: 0 8px; }
-  .chat-list::-webkit-scrollbar { width: 6px; }
-  .chat-list::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+  .chat-list { flex:1; overflow-y:auto; padding:0 8px 8px; }
   .chat-item {
-    padding: 10px 12px; margin: 2px 0; border-radius: 8px; cursor: pointer;
-    font-size: 13px; color: var(--text-secondary); display: flex;
-    align-items: center; gap: 10px; transition: all 0.2s;
-    position: relative;
+    padding:9px 11px; margin:2px 0; border-radius:9px; cursor:pointer;
+    font-size:13px; color:var(--text-sub);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:8px; transition:var(--trans);
   }
-  .chat-item:hover { background: var(--bg-hover); color: var(--text-primary); }
-  .chat-item.active { background: var(--bg-hover); color: var(--text-primary); border-right: 3px solid var(--accent); }
-  .chat-item span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .chat-item:hover { background:var(--bg-hover); color:var(--text-main); }
+  .chat-item.active { background:#2b3446; color:#fff; font-weight:500; }
+  .chat-item span.chat-title { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .chat-delete {
-    position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
-    background: transparent; border: none; color: var(--text-muted);
-    cursor: pointer; font-size: 14px; padding: 4px; border-radius: 4px;
-    opacity: 0; transition: all 0.2s;
+    background:transparent; border:none; color:var(--text-muted);
+    cursor:pointer; padding:3px; display:flex; border-radius:5px; opacity:0;
   }
-  .chat-item:hover .chat-delete { opacity: 1; }
-  .chat-delete:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
-  .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
-  .user-info { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; }
-  .user-avatar {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: var(--gradient-2); display: flex; align-items: center;
-    justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;
-  }
-  .user-name { font-size: 13px; font-weight: 500; }
-  .user-plan { font-size: 11px; color: var(--text-muted); }
+  .chat-delete svg { width:14px; height:14px; }
+  .chat-item:hover .chat-delete { opacity:1; }
   
-  /* بخش اصلی */
+  .sidebar-bottom {
+    padding:12px 14px;
+    padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .pill-new-chat {
+    display:flex; align-items:center; gap:8px;
+    padding:9px 18px; border-radius:999px;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:#fff; border:none; font-family:inherit;
+    font-size:13px; font-weight:600; cursor:pointer;
+  }
+  .pill-new-chat svg { width:16px; height:16px; }
+  .avatar-circle {
+    width:36px; height:36px; border-radius:50%;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13px; color:#fff;
+    border:2px solid rgba(255,255,255,0.12);
+  }
+  
   .main {
-    flex: 1; display: flex; flex-direction: column;
-    background: var(--bg-main); min-width: 0;
-    height: 100vh; height: 100dvh;
+    flex:1; display:flex; flex-direction:column;
+    min-width:0; height:100vh; height:100dvh;
+    background:var(--bg-app); position:relative;
   }
-  .topbar {
-    padding: 12px 16px; display: flex; align-items: center;
-    justify-content: space-between; border-bottom: 1px solid var(--border);
-    background: rgba(10, 20, 40, 0.9); backdrop-filter: blur(10px);
-    flex-shrink: 0;
-  }
-  .menu-btn {
-    background: transparent; border: none; color: var(--text-secondary);
-    font-size: 22px; cursor: pointer; padding: 6px 10px; border-radius: 6px;
-    transition: all 0.2s; line-height: 1;
-  }
-  .menu-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-  .model-badge {
-    display: flex; align-items: center; gap: 8px;
-    padding: 6px 14px; background: var(--bg-hover);
-    border: 1px solid var(--border-light); border-radius: 20px;
-    font-size: 12px; color: var(--text-secondary);
-  }
-  .model-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #10b981; box-shadow: 0 0 8px #10b981;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
-  .api-status {
-    font-size: 12px; padding: 6px 12px;
-    border-radius: 8px; border: 1px solid var(--border-light);
-    color: var(--text-secondary); background: transparent;
-    white-space: nowrap; cursor: pointer;
-  }
-  .api-status.ok { color: #10b981; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
   
-  /* ناحیه پیام‌ها */
-  .chat-area {
-    flex: 1; overflow-y: auto; padding: 24px 16px;
-    display: flex; flex-direction: column; align-items: center;
-    scroll-behavior: smooth; position: relative;
+  .topbar {
+    padding:10px 14px;
+    padding-top:calc(10px + env(safe-area-inset-top, 0px));
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(13,17,23,0.88); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    flex-shrink:0; z-index:10;
   }
-  .chat-area::-webkit-scrollbar { width: 6px; }
-  .chat-area::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+  .topbar-right, .topbar-left { display:flex; align-items:center; gap:8px; }
+  .menu-btn {
+    width:38px; height:38px; border-radius:50%;
+    background:var(--bg-surface); border:1px solid var(--border);
+    color:var(--text-main); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .menu-btn svg { width:19px; height:19px; }
+  
+  .model-pill {
+    display:flex; align-items:center; gap:7px;
+    padding:6px 13px; border-radius:999px;
+    background:var(--bg-surface); border:1px solid var(--border);
+    font-size:12.5px; font-weight:600;
+  }
+  .model-pill .dot { width:7px; height:7px; border-radius:50%; background:#3b82f6; box-shadow:0 0 8px #3b82f6; }
+  
+  .api-pill {
+    display:flex; align-items:center; gap:6px;
+    padding:6px 12px; border-radius:999px;
+    background:var(--bg-surface); border:1px solid var(--border);
+    font-size:11.5px; color:var(--text-sub); cursor:pointer;
+  }
+  .api-pill svg { width:14px; height:14px; }
+  .api-pill.ok { color:#34d399; border-color:rgba(52,211,153,0.3); }
+  .api-pill.warn { color:#fbbf24; border-color:rgba(251,191,36,0.3); }
+  
+  .chat-area {
+    flex:1; overflow-y:auto;
+    padding:20px 16px 10px;
+    display:flex; flex-direction:column; align-items:center;
+  }
   .messages-container {
-    width: 100%; max-width: 800px;
-    display: flex; flex-direction: column; gap: 20px;
+    width:100%; max-width:740px;
+    display:flex; flex-direction:column; gap:22px;
   }
   
   .welcome {
-    display: flex; flex-direction: column; align-items: center;
-    justify-content: center; text-align: center;
-    padding: 40px 16px; min-height: 50vh;
-    animation: fadeInUp 0.6s ease;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:36px 12px; min-height:48vh;
   }
-  @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
   .welcome-logo {
-    width: 64px; height: 64px; border-radius: 18px;
-    background: var(--gradient-2); display: flex; align-items: center;
-    justify-content: center; font-size: 32px; margin-bottom: 20px;
-    box-shadow: 0 0 40px rgba(37,99,235,0.4);
+    width:58px; height:58px; border-radius:16px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px; box-shadow:0 4px 24px rgba(37,99,235,0.4);
   }
-  .welcome h1 {
-    font-size: 26px; font-weight: 700; margin-bottom: 10px;
-    background: linear-gradient(135deg, #ffffff, #93c5fd);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .welcome p { color: var(--text-secondary); font-size: 14px; margin-bottom: 28px; line-height: 1.7; }
+  .welcome-logo svg { width:29px; height:29px; }
+  .welcome h1 { font-size:22px; font-weight:700; margin-bottom:8px; }
+  .welcome p { color:var(--text-sub); font-size:13.5px; max-width:400px; line-height:1.7; margin-bottom:24px; }
+  
   .suggestions {
-    display: grid; grid-template-columns: repeat(2, 1fr);
-    gap: 10px; width: 100%; max-width: 600px;
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:10px; width:100%; max-width:540px;
   }
   .suggestion {
-    padding: 12px 14px; background: var(--bg-message-ai);
-    border: 1px solid var(--border); border-radius: 12px;
-    text-align: right; cursor: pointer; transition: all 0.2s;
-    color: var(--text-secondary); font-size: 12px; line-height: 1.6;
+    padding:12px 14px; border-radius:14px;
+    background:var(--bg-surface); border:1px solid var(--border);
+    text-align:right; cursor:pointer; color:var(--text-sub);
+    font-size:12.5px; line-height:1.6; transition:var(--trans);
   }
-  .suggestion:hover {
-    background: var(--bg-hover); border-color: var(--accent);
-    color: var(--text-primary); transform: translateY(-2px);
-  }
-  .suggestion-title { font-weight: 600; color: var(--text-primary); margin-bottom: 4px; font-size: 13px; }
+  .suggestion:hover { background:var(--bg-hover); color:#fff; border-color:rgba(59,130,246,0.4); }
+  .suggestion strong { display:block; color:#fff; font-size:13px; margin-bottom:3px; font-weight:600; }
   
   /* پیام‌ها */
-  .message {
-    display: flex; gap: 12px; animation: messageIn 0.4s ease;
-    align-items: flex-start;
+  .message { display:flex; gap:12px; align-items:flex-start; animation:msgIn 0.25s ease; }
+  @keyframes msgIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  
+  .message.user { justify-content:flex-start; }
+  .message.user .message-content {
+    background:var(--bg-user-bubble);
+    padding:11px 16px;
+    border-radius:20px 20px 20px 6px;
+    max-width:82%; flex:0 1 auto;
   }
-  @keyframes messageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-  .message-avatar {
-    width: 32px; height: 32px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px; flex-shrink: 0; font-weight: 700;
+  .message.user .message-text {
+    color:#f2f6ff; font-size:14.5px; line-height:1.75;
+    white-space:pre-wrap; word-wrap:break-word;
   }
-  .message.user .message-avatar { background: var(--bg-hover); border: 1px solid var(--border-light); color: var(--text-secondary); }
-  .message.ai .message-avatar { background: var(--gradient-2); box-shadow: 0 0 15px rgba(37,99,235,0.4); }
-  .message-content { flex: 1; padding-top: 2px; min-width: 0; }
-  .message-name { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
-  .message-text {
-    font-size: 14px; line-height: 1.9; color: var(--text-primary);
-    white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;
+  
+  .message.ai .message-avatar {
+    width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:2px;
   }
-  .message.user .message-text { color: var(--text-secondary); }
+  .message.ai .message-avatar svg { width:15px; height:15px; }
+  .message.ai .message-content { flex:1; min-width:0; padding-top:1px; }
+  .message.ai .message-text {
+    font-size:14.5px; line-height:1.9; color:var(--text-main);
+    white-space:pre-wrap; word-wrap:break-word;
+  }
+  
+  /* تگ سیستمی NEXAI زیر پیام‌های ربات */
+  .system-tag {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    padding:4px 10px;
+    border-radius:8px;
+    background:rgba(59,130,246,0.12);
+    border:1px solid rgba(59,130,246,0.28);
+    color:#7cb2ff;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    direction:ltr;
+  }
+  .system-tag .sys-dot {
+    width:6px; height:6px; border-radius:50%;
+    background:#3b82f6;
+    box-shadow:0 0 6px #3b82f6;
+  }
+  
   .message-text code {
-    background: var(--bg-sidebar); padding: 2px 6px; border-radius: 4px;
-    font-family: 'Courier New', monospace; font-size: 12px;
-    color: #93c5fd; direction: ltr; display: inline-block;
+    background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:5px;
+    font-family:monospace; font-size:13px; color:#93c5fd; direction:ltr; display:inline-block;
   }
   .message-text pre {
-    background: var(--bg-sidebar); padding: 12px 14px; border-radius: 10px;
-    border: 1px solid var(--border); overflow-x: auto;
-    direction: ltr; margin: 10px 0; font-size: 12px;
+    background:#111827; padding:13px 15px; border-radius:12px;
+    border:1px solid var(--border); overflow-x:auto;
+    direction:ltr; margin:10px 0; font-size:12.5px;
   }
-  .message-text pre code { background: transparent; padding: 0; color: #a5d6ff; }
+  .message-text pre code { background:transparent; padding:0; color:#a5d6ff; }
   
   .message-actions {
-    display: flex; gap: 6px; margin-top: 10px; opacity: 0; transition: opacity 0.2s;
+    display:flex; align-items:center; gap:4px; margin-top:8px; opacity:0.7;
   }
-  .message:hover .message-actions { opacity: 1; }
-  @media (hover: none) { .message-actions { opacity: 1; } }
-  .msg-action {
-    background: transparent; border: 1px solid var(--border);
-    color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
-    font-family: inherit; font-size: 11px; cursor: pointer; transition: all 0.2s;
+  .msg-icon-btn {
+    width:30px; height:30px; border-radius:8px;
+    background:transparent; border:none; color:var(--text-sub);
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
   }
-  .msg-action:hover { background: var(--bg-hover); border-color: var(--accent); color: var(--accent); }
+  .msg-icon-btn svg { width:16px; height:16px; }
+  .msg-icon-btn:hover { background:var(--bg-hover); color:#fff; }
   
-  /* تایپینگ */
-  .typing-indicator { display: flex; gap: 4px; padding: 8px 0; }
+  .message-attachments { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .chip-file {
+    display:inline-flex; align-items:center; gap:7px;
+    padding:6px 12px; border-radius:999px;
+    background:var(--bg-chip); border:1px solid var(--border);
+    color:var(--text-main); font-size:12px; max-width:220px;
+  }
+  .chip-file svg { width:15px; height:15px; color:var(--text-sub); flex-shrink:0; }
+  .chip-file span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; direction:ltr; }
+  .chip-image {
+    width:74px; height:74px; border-radius:12px; overflow:hidden;
+    border:1px solid var(--border); background:#111827;
+  }
+  .chip-image img { width:100%; height:100%; object-fit:cover; display:block; }
+  
+  .typing-indicator { display:flex; gap:4px; padding:8px 0; }
   .typing-indicator span {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent); animation: typing 1.4s infinite;
+    width:6px; height:6px; border-radius:50%; background:var(--text-sub);
+    animation:typeDot 1.3s infinite ease-in-out;
   }
-  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes typing { 0%,60%,100% { transform:translateY(0); opacity:0.5; } 30% { transform:translateY(-6px); opacity:1; } }
+  .typing-indicator span:nth-child(2) { animation-delay:0.16s; }
+  .typing-indicator span:nth-child(3) { animation-delay:0.32s; }
+  @keyframes typeDot {
+    0%,60%,100% { transform:translateY(0); opacity:0.35; }
+    30% { transform:translateY(-5px); opacity:1; }
+  }
   
-  /* ناحیه ورودی */
+  /* ورودی و دکمه ارسال */
   .input-area {
-    padding: 12px 16px 16px; background: var(--bg-main);
-    flex-shrink: 0; border-top: 1px solid var(--border);
+    padding:8px 14px 10px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+    background:var(--bg-app);
+    flex-shrink:0;
   }
-  .input-container {
-    width: 100%; max-width: 800px; margin: 0 auto;
-    background: var(--bg-input); border: 1px solid var(--border-light);
-    border-radius: 14px; padding: 6px; display: flex;
-    align-items: flex-end; gap: 6px; transition: all 0.2s;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  }
-  .input-container:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow), 0 4px 20px rgba(0,0,0,0.3);
-  }
-  .input-container textarea {
-    flex: 1; background: transparent; border: none;
-    color: var(--text-primary); font-family: inherit;
-    font-size: 14px; resize: none; outline: none;
-    padding: 10px 8px; max-height: 140px; line-height: 1.7; min-width: 0;
-  }
-  .input-container textarea::placeholder { color: var(--text-muted); }
-  .send-btn {
-    width: 40px; height: 40px; border-radius: 10px;
-    background: var(--accent); border: none; color: #fff;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s; flex-shrink: 0;
-  }
-  .send-btn svg { width: 20px; height: 20px; }
-  .send-btn:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 0 20px rgba(74,158,255,0.5); }
-  .send-btn:disabled { background: var(--bg-hover); color: var(--text-muted); cursor: not-allowed; }
-  .send-btn.stop { background: #ef4444; }
-  .send-btn.stop:hover { background: #dc2626; }
-  .input-footer { text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 8px; }
+  .input-wrapper { width:100%; max-width:740px; margin:0 auto; }
   
-  /* موبایل */
-  @media (max-width: 768px) {
-    .sidebar {
-      position: fixed; right: 0; top: 0; bottom: 0;
-      width: 280px; transform: translateX(100%);
-      box-shadow: -10px 0 40px rgba(0,0,0,0.7);
-    }
-    .sidebar.open { transform: translateX(0); }
-    .close-sidebar-btn { display: flex; align-items: center; justify-content: center; }
-    .suggestions { grid-template-columns: 1fr; }
-    .welcome h1 { font-size: 22px; }
-    .message-avatar { width: 28px; height: 28px; font-size: 13px; }
-    .message-text { font-size: 13px; }
+  .attachments-preview { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; padding:0 4px; }
+  .attachments-preview:empty { display:none; }
+  
+  .preview-chip {
+    display:flex; align-items:center; gap:8px;
+    padding:6px 12px 6px 8px; border-radius:999px;
+    background:var(--bg-surface); border:1px solid rgba(59,130,246,0.35);
+    max-width:220px;
   }
-  @media (max-width: 400px) {
-    .model-badge span:last-child { display: none; }
-    .welcome h1 { font-size: 20px; }
+  .preview-chip img { width:28px; height:28px; border-radius:50%; object-fit:cover; }
+  .preview-chip .name {
+    font-size:12px; color:var(--text-main);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:130px; direction:ltr;
+  }
+  .preview-remove {
+    width:20px; height:20px; border-radius:50%;
+    background:rgba(255,255,255,0.1); border:none; color:#fff;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .preview-remove svg { width:11px; height:11px; }
+  
+  .input-box {
+    display:flex; align-items:flex-end; gap:6px;
+    background:#1e2430;
+    border:1px solid rgba(255,255,255,0.09);
+    border-radius:26px;
+    padding:6px 8px;
+    transition:var(--trans);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+  }
+  .input-box:focus-within {
+    border-color:var(--border-focus);
+    box-shadow:0 4px 24px rgba(0,0,0,0.45), 0 0 0 3px rgba(59,130,246,0.15);
+  }
+  
+  .tool-btn {
+    width:38px; height:38px; border-radius:50%;
+    background:transparent; border:none; color:var(--text-sub);
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .tool-btn svg { width:20px; height:20px; }
+  
+  .input-box textarea {
+    flex:1; background:transparent; border:none;
+    color:var(--text-main); font-family:inherit; font-size:14.5px;
+    resize:none; outline:none; padding:8px 6px;
+    max-height:130px; line-height:1.65; min-width:0;
+  }
+  .input-box textarea::placeholder { color:var(--text-muted); }
+  
+  /* دکمه ارسال: حالت غیرفعال تیره، حالت فعال آبی درخشان */
+  .send-btn {
+    width:38px; height:38px; border-radius:50%;
+    background:var(--accent);
+    border:none;
+    color:#fff;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    transition:background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow:0 0 14px rgba(59,130,246,0.55);
+    pointer-events:auto;
+  }
+  .send-btn svg { width:18px; height:18px; display:block; }
+  .send-btn:hover:not(:disabled) {
+    background:#2563eb;
+    transform:scale(1.06);
+    box-shadow:0 0 20px rgba(59,130,246,0.8);
+  }
+  .send-btn:active:not(:disabled) { transform:scale(0.95); }
+  .send-btn:disabled {
+    background:var(--accent-disabled);
+    color:#5e6b82;
+    box-shadow:none;
+    cursor:not-allowed;
+  }
+  .send-btn.stop {
+    background:#ef4444;
+    box-shadow:0 0 14px rgba(239,68,68,0.55);
+  }
+  
+  .input-footer {
+    text-align:center; font-size:10.5px; color:var(--text-muted);
+    margin-top:6px;
+  }
+  
+  @media (max-width:768px) {
+    .sidebar {
+      position:fixed; right:0; top:0; bottom:0;
+      width:280px; transform:translateX(100%);
+      box-shadow:-8px 0 30px rgba(0,0,0,0.6);
+    }
+    .sidebar.open { transform:translateX(0); }
+    .close-sidebar-btn { display:flex; }
+    .suggestions { grid-template-columns:1fr; }
+    .welcome h1 { font-size:20px; }
+    .message.user .message-content { max-width:88%; }
+    .chat-area { padding:14px 12px 8px; }
   }
 </style>
 </head>
@@ -310,59 +401,83 @@
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
 <aside class="sidebar" id="sidebar">
-  <div class="sidebar-header">
+  <div class="sidebar-top">
     <div class="brand">
-      <div class="brand-logo">⚡</div>
-      <span class="brand-text">NEXAI</span>
-    </div>
-    <button class="close-sidebar-btn" id="closeSidebarBtn">✕</button>
-  </div>
-  <button class="new-chat-btn" id="newChatBtn"><span>＋</span> گفتگوی جدید</button>
-  <div class="sidebar-section-title">گفتگوهای اخیر</div>
-  <div class="chat-list" id="chatList"></div>
-  <div class="sidebar-footer">
-    <div class="user-info">
-      <div class="user-avatar">U</div>
-      <div>
-        <div class="user-name">کاربر عزیز</div>
-        <div class="user-plan">NEXAI Pro</div>
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
       </div>
+      <span>NEXAI</span>
     </div>
+    <div style="display:flex; gap:6px;">
+      <button class="icon-circle-btn close-sidebar-btn" id="closeSidebarBtn" title="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+  
+  <div class="sidebar-section-label">گفتگوهای اخیر</div>
+  <div class="chat-list" id="chatList"></div>
+  
+  <div class="sidebar-bottom">
+    <button class="pill-new-chat" id="newChatBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      <span>گفتگو</span>
+    </button>
+    <div class="avatar-circle" title="کاربر">N</div>
   </div>
 </aside>
 
 <main class="main">
   <div class="topbar">
-    <button class="menu-btn" id="menuBtn" title="منو">☰</button>
-    <div class="model-badge">
-      <div class="model-dot"></div>
-      <span>Gemini 2.0 Flash</span>
+    <div class="topbar-right">
+      <button class="menu-btn" id="menuBtn" title="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+      <div class="model-pill">
+        <span class="dot"></span>
+        <span>NEXAI 2.0</span>
+      </div>
     </div>
-    <button class="api-status" id="apiStatus">🔑 توکن در کد</button>
+    <div class="topbar-left">
+      <button class="api-pill" id="apiStatus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+        <span id="apiStatusText">بررسی...</span>
+      </button>
+    </div>
   </div>
   
   <div class="chat-area" id="chatArea">
     <div class="messages-container" id="messagesContainer">
       <div class="welcome" id="welcome">
-        <div class="welcome-logo">⚡</div>
-        <h1>چطور می‌تونم کمکت کنم؟</h1>
-        <p>من NEXAI هستم، دستیار هوشمند تو. هر سوالی داری بپرس.</p>
+        <div class="welcome-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <h1>چطور می‌توانم کمکتان کنم؟</h1>
+        <p>سوال بپرسید، تصویر یا فایل پیوست کنید.</p>
         <div class="suggestions">
-          <div class="suggestion" data-text="یک شعر زیبا درباره دریا بنویس">
-            <div class="suggestion-title">✍️ نوشتن</div>
-            یک شعر زیبا درباره دریا بنویس
+          <div class="suggestion" data-text="یک متن کوتاه درباره دریا بنویس">
+            <strong>نگارش خلاقانه</strong>
+            یک متن کوتاه درباره دریا بنویس
           </div>
-          <div class="suggestion" data-text="تفاوت بین Python و JavaScript را توضیح بده">
-            <div class="suggestion-title">💻 کدنویسی</div>
+          <div class="suggestion" data-text="تفاوت Python و JavaScript را توضیح بده">
+            <strong>برنامه‌نویسی</strong>
             تفاوت Python و JavaScript را توضیح بده
           </div>
-          <div class="suggestion" data-text="ایده برای استارتاپ هوش مصنوعی پیشنهاد بده">
-            <div class="suggestion-title">💡 ایده‌پردازی</div>
-            ایده برای استارتاپ هوش مصنوعی پیشنهاد بده
+          <div class="suggestion" data-text="سه ایده استارتاپ هوش مصنوعی بده">
+            <strong>ایده‌پردازی</strong>
+            سه ایده استارتاپ هوش مصنوعی بده
           </div>
-          <div class="suggestion" data-text="معمای ریاضی ۲x + ۵ = ۱۷ را حل کن">
-            <div class="suggestion-title">🧮 ریاضی</div>
-            معمای ریاضی ۲x + ۵ = ۱۷ را حل کن
+          <div class="suggestion" data-text="معادله ۲x + ۵ = ۱۷ را حل کن">
+            <strong>ریاضیات</strong>
+            معادله ۲x + ۵ = ۱۷ را حل کن
           </div>
         </div>
       </div>
@@ -370,44 +485,61 @@
   </div>
   
   <div class="input-area">
-    <div class="input-container">
-      <textarea id="userInput" placeholder="پیام خود را بنویسید..." rows="1"></textarea>
-      <button class="send-btn" id="sendBtn" disabled>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="22" y1="2" x2="11" y2="13"></line>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-        </svg>
-      </button>
+    <div class="input-wrapper">
+      <div class="attachments-preview" id="attachmentsPreview"></div>
+      <div class="input-box" id="inputBox">
+        <button class="tool-btn" id="attachBtn" title="افزودن فایل یا تصویر">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <textarea id="userInput" placeholder="پیام به NEXAI..." rows="1"></textarea>
+        <button class="send-btn" id="sendBtn" disabled title="ارسال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">NEXAI ممکن است اشتباه کند. اطلاعات مهم را بررسی کنید.</div>
     </div>
-    <div class="input-footer">NEXAI ممکن است اشتباه کند. لطفاً اطلاعات مهم را بررسی کنید.</div>
   </div>
 </main>
 
+<input type="file" id="fileInput" multiple hidden accept="image/*,text/*,.pdf,.json,.md,.js,.py,.html,.css,.csv">
+
 <script>
-// ========================================================
-// 🔑 توکن خود را اینجا بگذارید:
-// ========================================================
+// ================================================================
+// توکن Gemini را اینجا قرار دهید:
+// ================================================================
 const GEMINI_API_KEY = "AIzaSy...توکن_خودت_اینجا...";
 
-// مدل و تنظیمات
 const MODEL = "gemini-2.0-flash";
 const MAX_TOKENS = 2048;
-const TEMPERATURE = 0.9;
-const SYSTEM_PROMPT = "تو NEXAI هستی، یک دستیار هوش مصنوعی فارسی‌زبان، دقیق، دوستانه و خلاق. پاسخ‌ها را به فارسی روان و با ساختار مناسب بده. برای کد از ``` استفاده کن.";
+const TEMPERATURE = 0.85;
+const MAX_FILES = 5;
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+const SYSTEM_PROMPT = "تو NEXAI هستی، دستیار هوش مصنوعی فارسی‌زبان، دقیق و حرفه‌ای. پاسخ‌ها را روان، ساختارمند و بدون ایموجی بنویس. برای کد از ``` استفاده کن.";
 
-// ========================================================
-// State
-// ========================================================
 let conversationHistory = [];
 let isGenerating = false;
 let currentAbortController = null;
-let chats = JSON.parse(localStorage.getItem('nexai_chats') || '[]');
+let chats = JSON.parse(localStorage.getItem('nexai_gpt_style') || '[]');
 let currentChatId = null;
-const THEME_STORAGE_KEY = 'nexai_theme';
+let pendingAttachments = [];
 
-// ========================================================
-// DOM
-// ========================================================
+const ICONS = {
+  ai: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
+  regen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+  send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`,
+  stop: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>`,
+  file: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>`,
+  x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+};
+
 const chatArea = document.getElementById('chatArea');
 const messagesContainer = document.getElementById('messagesContainer');
 const userInput = document.getElementById('userInput');
@@ -420,50 +552,48 @@ const menuBtn = document.getElementById('menuBtn');
 const closeSidebarBtn = document.getElementById('closeSidebarBtn');
 const newChatBtn = document.getElementById('newChatBtn');
 const apiStatus = document.getElementById('apiStatus');
+const apiStatusText = document.getElementById('apiStatusText');
+const attachBtn = document.getElementById('attachBtn');
+const fileInput = document.getElementById('fileInput');
+const attachmentsPreview = document.getElementById('attachmentsPreview');
 
-// ========================================================
-// Init
-// ========================================================
 renderChatList();
 updateApiStatus();
-setTimeout(() => userInput.focus(), 300);
+
+// تضمین بررسی اولیه وضعیت دکمه
+updateSendState();
 
 function updateApiStatus() {
-  const hasKey = GEMINI_API_KEY && GEMINI_API_KEY.length > 20 && !GEMINI_API_KEY.includes("توکن_خودت");
-  if (hasKey) {
-    apiStatus.textContent = '✅ API فعال';
-    apiStatus.classList.add('ok');
-  } else {
-    apiStatus.textContent = '⚠️ توکن وارد کن';
-    apiStatus.classList.remove('ok');
-  }
+  const valid = GEMINI_API_KEY && GEMINI_API_KEY.length > 20 && !GEMINI_API_KEY.includes("توکن_خودت");
+  apiStatusText.textContent = valid ? 'API فعال' : 'توکن تنظیم نشده';
+  apiStatus.classList.toggle('ok', valid);
+  apiStatus.classList.toggle('warn', !valid);
 }
 
-// ========================================================
-// Sidebar (کار می‌کنه!)
-// ========================================================
-function openSidebar() {
-  sidebar.classList.add('open');
-  sidebarBackdrop.classList.add('active');
-}
-function closeSidebar() {
-  sidebar.classList.remove('open');
-  sidebarBackdrop.classList.remove('active');
-}
+function openSidebar() { sidebar.classList.add('open'); sidebarBackdrop.classList.add('active'); }
+function closeSidebar() { sidebar.classList.remove('open'); sidebarBackdrop.classList.remove('active'); }
 menuBtn.addEventListener('click', openSidebar);
 closeSidebarBtn.addEventListener('click', closeSidebar);
 sidebarBackdrop.addEventListener('click', closeSidebar);
 
-// ========================================================
-// Auto Resize & Keys
-// ========================================================
-function autoResize(el) {
-  el.style.height = 'auto';
-  el.style.height = Math.min(el.scrollHeight, 140) + 'px';
-  sendBtn.disabled = !el.value.trim() || isGenerating;
+// بررسی دقیق وضعیت دکمه ارسال (آبی شدن هنگام تایپ یا پیوست)
+function updateSendState() {
+  const hasText = userInput.value.trim().length > 0;
+  const hasAtt = pendingAttachments.length > 0;
+  const shouldBeActive = (hasText || hasAtt) && !isGenerating;
+  sendBtn.disabled = !shouldBeActive;
 }
 
-userInput.addEventListener('input', (e) => autoResize(e.target));
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+  updateSendState();
+}
+
+userInput.addEventListener('input', (e) => {
+  autoResize(e.target);
+  updateSendState();
+});
 
 userInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {
@@ -472,22 +602,94 @@ userInput.addEventListener('keydown', (e) => {
   }
 });
 
-sendBtn.addEventListener('click', sendMessage);
+sendBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  sendMessage();
+});
 
-// ========================================================
-// Suggestions
-// ========================================================
 document.querySelectorAll('.suggestion').forEach(el => {
   el.addEventListener('click', () => {
     userInput.value = el.dataset.text;
     autoResize(userInput);
+    updateSendState();
     sendMessage();
   });
 });
 
-// ========================================================
-// Messages Helpers
-// ========================================================
+attachBtn.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+async function handleFiles(fileList) {
+  const files = Array.from(fileList);
+  for (const file of files) {
+    if (pendingAttachments.length >= MAX_FILES) break;
+    if (file.size > MAX_FILE_SIZE) {
+      addMessage(`فایل "${file.name}" بیش از ۱۵ مگابایت است.`, 'ai');
+      continue;
+    }
+    await processFile(file);
+  }
+  fileInput.value = '';
+  renderAttachmentsPreview();
+  updateSendState();
+}
+
+function processFile(file) {
+  return new Promise((resolve) => {
+    const id = Date.now() + Math.random();
+    const isImage = file.type.startsWith('image/');
+    if (isImage) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingAttachments.push({ id, type:'image', name:file.name, size:file.size, mime:file.type, dataUrl:e.target.result });
+        resolve();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingAttachments.push({ id, type:'file', name:file.name, size:file.size, mime:file.type || 'text/plain', text:String(e.target.result).slice(0, 30000) });
+        resolve();
+      };
+      reader.onerror = () => {
+        pendingAttachments.push({ id, type:'file', name:file.name, size:file.size, mime:'text/plain', text:'[خطا در خواندن فایل]' });
+        resolve();
+      };
+      reader.readAsText(file);
+    }
+  });
+}
+
+function renderAttachmentsPreview() {
+  attachmentsPreview.innerHTML = '';
+  pendingAttachments.forEach(att => {
+    const chip = document.createElement('div');
+    chip.className = 'preview-chip';
+    if (att.type === 'image') {
+      chip.innerHTML = `
+        <img src="${att.dataUrl}" alt="">
+        <span class="name">${escapeHtml(att.name)}</span>
+        <button class="preview-remove" data-id="${att.id}">${ICONS.x}</button>
+      `;
+    } else {
+      chip.innerHTML = `
+        <span>${ICONS.file}</span>
+        <span class="name">${escapeHtml(att.name)}</span>
+        <button class="preview-remove" data-id="${att.id}">${ICONS.x}</button>
+      `;
+    }
+    attachmentsPreview.appendChild(chip);
+  });
+  attachmentsPreview.querySelectorAll('.preview-remove').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.id);
+      pendingAttachments = pendingAttachments.filter(a => a.id !== id);
+      renderAttachmentsPreview();
+      updateSendState();
+    });
+  });
+}
+
 function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
@@ -495,52 +697,61 @@ function escapeHtml(text) {
 }
 
 function formatText(text) {
-  text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (_, lang, code) => {
-    return `<pre><code>${escapeHtml(code.trim())}</code></pre>`;
-  });
+  text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${escapeHtml(code.trim())}</code></pre>`);
   text = text.replace(/`([^`]+)`/g, (_, code) => `<code>${escapeHtml(code)}</code>`);
   text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return text;
 }
 
-function addMessage(text, role) {
+function addMessage(text, role, attachments = []) {
   if (welcome) welcome.style.display = 'none';
-  
   const msgEl = document.createElement('div');
   msgEl.className = `message ${role}`;
   
-  const avatar = role === 'user' ? '👤' : '⚡';
-  const name = role === 'user' ? 'شما' : 'NEXAI';
-  
-  let actionsHTML = '';
-  if (role === 'ai') {
-    actionsHTML = `
-      <div class="message-actions">
-        <button class="msg-action" data-action="copy">📋 کپی</button>
-        <button class="msg-action" data-action="regen">🔄 بازسازی</button>
-      </div>
-    `;
+  let attachmentsHTML = '';
+  if (attachments && attachments.length > 0) {
+    attachmentsHTML = '<div class="message-attachments">';
+    attachments.forEach(att => {
+      if (att.type === 'image') {
+        attachmentsHTML += `<div class="chip-image"><img src="${att.dataUrl}" alt=""></div>`;
+      } else {
+        attachmentsHTML += `<div class="chip-file">${ICONS.file}<span>${escapeHtml(att.name)}</span></div>`;
+      }
+    });
+    attachmentsHTML += '</div>';
   }
   
-  msgEl.innerHTML = `
-    <div class="message-avatar">${avatar}</div>
-    <div class="message-content">
-      <div class="message-name">${name}</div>
-      <div class="message-text">${formatText(escapeHtml(text))}</div>
-      ${actionsHTML}
-    </div>
-  `;
-  
-  // Event delegation برای دکمه‌های اکشن
-  if (role === 'ai') {
-    msgEl.querySelectorAll('.msg-action').forEach(btn => {
+  if (role === 'user') {
+    msgEl.innerHTML = `
+      <div class="message-content">
+        ${attachmentsHTML}
+        <div class="message-text">${formatText(escapeHtml(text))}</div>
+      </div>
+    `;
+  } else {
+    // افزودن تگ سیستمی NEXAI زیر هر پیام ربات
+    msgEl.innerHTML = `
+      <div class="message-avatar">${ICONS.ai}</div>
+      <div class="message-content">
+        ${attachmentsHTML}
+        <div class="message-text">${formatText(escapeHtml(text))}</div>
+        <div class="message-actions">
+          <button class="msg-icon-btn" data-action="copy" title="کپی">${ICONS.copy}</button>
+          <button class="msg-icon-btn" data-action="regen" title="بازسازی">${ICONS.regen}</button>
+        </div>
+        <div class="system-tag">
+          <span class="sys-dot"></span>
+          <span>NEXAI</span>
+        </div>
+      </div>
+    `;
+    msgEl.querySelectorAll('.msg-icon-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.dataset.action === 'copy') copyMessage(btn);
         if (btn.dataset.action === 'regen') regenerate();
       });
     });
   }
-  
   messagesContainer.appendChild(msgEl);
   scrollToBottom();
   return msgEl;
@@ -551,11 +762,12 @@ function addTypingIndicator() {
   msgEl.className = 'message ai';
   msgEl.id = 'typing';
   msgEl.innerHTML = `
-    <div class="message-avatar">⚡</div>
+    <div class="message-avatar">${ICONS.ai}</div>
     <div class="message-content">
-      <div class="message-name">NEXAI</div>
-      <div class="typing-indicator">
-        <span></span><span></span><span></span>
+      <div class="typing-indicator"><span></span><span></span><span></span></div>
+      <div class="system-tag">
+        <span class="sys-dot"></span>
+        <span>NEXAI</span>
       </div>
     </div>
   `;
@@ -564,232 +776,203 @@ function addTypingIndicator() {
 }
 
 function removeTypingIndicator() {
-  const typing = document.getElementById('typing');
-  if (typing) typing.remove();
+  const t = document.getElementById('typing');
+  if (t) t.remove();
 }
 
 function scrollToBottom() {
-  setTimeout(() => {
-    chatArea.scrollTop = chatArea.scrollHeight;
-  }, 50);
+  requestAnimationFrame(() => { chatArea.scrollTop = chatArea.scrollHeight; });
 }
 
-// ========================================================
-// Copy & Regenerate
-// ========================================================
 async function copyMessage(btn) {
   const text = btn.closest('.message-content').querySelector('.message-text').textContent;
   try {
     await navigator.clipboard.writeText(text);
-    const old = btn.textContent;
-    btn.textContent = '✅ کپی شد';
-    setTimeout(() => btn.textContent = old, 1500);
-  } catch (e) {
-    btn.textContent = '❌ خطا';
-    setTimeout(() => btn.textContent = '📋 کپی', 1500);
-  }
+    btn.style.color = '#34d399';
+    setTimeout(() => btn.style.color = '', 1400);
+  } catch (e) {}
 }
 
 async function regenerate() {
-  if (isGenerating || !GEMINI_API_KEY) return;
-  
-  const messages = messagesContainer.querySelectorAll('.message');
-  if (messages.length < 2) return;
-  
-  const lastAI = messages[messages.length - 1];
+  if (isGenerating || !GEMINI_API_KEY || GEMINI_API_KEY.includes("توکن_خودت")) return;
+  const msgs = messagesContainer.querySelectorAll('.message');
+  if (msgs.length < 2) return;
+  const lastAI = msgs[msgs.length - 1];
   if (!lastAI.classList.contains('ai')) return;
-  
   lastAI.remove();
-  
-  if (conversationHistory.length >= 2 && conversationHistory[conversationHistory.length - 1].role === 'model') {
-    conversationHistory.pop();
-  }
-  
-  const lastUserMsg = conversationHistory[conversationHistory.length - 1];
-  if (!lastUserMsg || lastUserMsg.role !== 'user') return;
-  
-  const userText = lastUserMsg.parts[0].text;
+  if (conversationHistory.length >= 2 && conversationHistory[conversationHistory.length - 1].role === 'model') conversationHistory.pop();
+  const lastUser = conversationHistory[conversationHistory.length - 1];
+  if (!lastUser || lastUser.role !== 'user') return;
+  const parts = lastUser.parts;
   conversationHistory.pop();
   
   isGenerating = true;
-  sendBtn.disabled = true;
-  sendBtn.classList.add('stop');
-  sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
-  
+  setStopButton(true);
   addTypingIndicator();
   currentAbortController = new AbortController();
-  
   try {
-    const reply = await callGemini(userText, currentAbortController.signal);
+    const reply = await callGemini(parts, currentAbortController.signal);
     removeTypingIndicator();
     addMessage(reply, 'ai');
     saveCurrentChat();
   } catch (err) {
     removeTypingIndicator();
-    if (err.name === 'AbortError') {
-      addMessage('⏹️ تولید متوقف شد.', 'ai');
-    } else {
-      addMessage('❌ خطا: ' + err.message, 'ai');
-    }
+    addMessage(err.name === 'AbortError' ? 'تولید متوقف شد.' : 'خطا: ' + err.message, 'ai');
   } finally {
     isGenerating = false;
     currentAbortController = null;
-    sendBtn.classList.remove('stop');
-    sendBtn.disabled = !userInput.value.trim();
-    sendBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
+    setStopButton(false);
+    updateSendState();
   }
 }
 
-// ========================================================
-// Send Message
-// ========================================================
-async function sendMessage() {
-  if (isGenerating) {
-    stopGeneration();
-    return;
+function setStopButton(isStop) {
+  if (isStop) {
+    sendBtn.classList.add('stop');
+    sendBtn.disabled = false;
+    sendBtn.innerHTML = ICONS.stop;
+  } else {
+    sendBtn.classList.remove('stop');
+    sendBtn.innerHTML = ICONS.send;
   }
-  
+}
+
+async function sendMessage() {
+  if (isGenerating) { stopGeneration(); return; }
   const text = userInput.value.trim();
-  if (!text) return;
+  const atts = [...pendingAttachments];
+  if (!text && atts.length === 0) return;
   
-  // بررسی توکن
   if (!GEMINI_API_KEY || GEMINI_API_KEY.includes("توکن_خودت")) {
-    addMessage('⚠️ لطفاً توکن Gemini را در خط اول اسکریپت (GEMINI_API_KEY) قرار دهید.', 'ai');
+    addMessage('لطفاً ابتدا توکن Gemini را در متغیر GEMINI_API_KEY قرار دهید.', 'ai');
+    userInput.value = '';
+    autoResize(userInput);
+    updateSendState();
     return;
   }
   
   isGenerating = true;
-  sendBtn.disabled = false;
-  sendBtn.classList.add('stop');
-  sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  setStopButton(true);
+  addMessage(text || 'فایل پیوست شد.', 'user', atts);
   
-  addMessage(text, 'user');
   userInput.value = '';
   userInput.style.height = 'auto';
+  pendingAttachments = [];
+  renderAttachmentsPreview();
   
   addTypingIndicator();
   currentAbortController = new AbortController();
-  
   try {
-    const reply = await callGemini(text, currentAbortController.signal);
+    const parts = buildParts(text, atts);
+    const reply = await callGemini(parts, currentAbortController.signal);
     removeTypingIndicator();
     addMessage(reply, 'ai');
     saveCurrentChat();
   } catch (err) {
     removeTypingIndicator();
-    if (err.name === 'AbortError') {
-      addMessage('⏹️ تولید متوقف شد.', 'ai');
-    } else {
-      addMessage('❌ خطا در ارتباط: ' + err.message + '\n\nلطفاً توکن و اتصال اینترنت خود را بررسی کنید.', 'ai');
-    }
+    addMessage(err.name === 'AbortError' ? 'تولید متوقف شد.' : 'خطا: ' + err.message, 'ai');
   } finally {
     isGenerating = false;
     currentAbortController = null;
-    sendBtn.classList.remove('stop');
-    sendBtn.disabled = !userInput.value.trim();
-    sendBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
+    setStopButton(false);
+    updateSendState();
     userInput.focus();
   }
 }
 
-function stopGeneration() {
-  if (currentAbortController) {
-    currentAbortController.abort();
-    currentAbortController = null;
-  }
+function buildParts(text, attachments) {
+  const parts = [];
+  if (text) parts.push({ text });
+  attachments.forEach(att => {
+    if (att.type === 'image') {
+      const m = att.dataUrl.match(/^data:(.*?);base64,(.*)$/);
+      if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+    } else if (att.type === 'file') {
+      parts.push({ text: `\n--- محتوای فایل "${att.name}" ---\n${att.text}\n--- پایان فایل ---\n` });
+    }
+  });
+  if (parts.length === 0) parts.push({ text: '' });
+  return parts;
 }
 
-// ========================================================
-// Gemini API
-// ========================================================
-async function callGemini(userText, signal) {
-  conversationHistory.push({ role: 'user', parts: [{ text: userText }] });
-  
+function stopGeneration() {
+  if (currentAbortController) { currentAbortController.abort(); currentAbortController = null; }
+}
+
+async function callGemini(userParts, signal) {
+  conversationHistory.push({ role:'user', parts:userParts });
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`;
-  
   const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    signal: signal,
+    method:'POST',
+    headers:{ 'Content-Type':'application/json' },
+    signal,
     body: JSON.stringify({
       contents: conversationHistory,
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       generationConfig: { temperature: TEMPERATURE, maxOutputTokens: MAX_TOKENS }
     })
   });
-  
   if (!res.ok) {
     const err = await res.text();
-    throw new Error(`HTTP ${res.status} - ${err.substring(0, 200)}`);
+    throw new Error(`HTTP ${res.status} - ${err.substring(0, 150)}`);
   }
-  
   const data = await res.json();
   const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'پاسخی دریافت نشد.';
-  
-  conversationHistory.push({ role: 'model', parts: [{ text: reply }] });
+  conversationHistory.push({ role:'model', parts:[{ text:reply }] });
   return reply;
 }
 
-// ========================================================
-// Chat Management
-// ========================================================
 newChatBtn.addEventListener('click', newChat);
 
 function newChat() {
   if (conversationHistory.length > 0) saveCurrentChat();
   conversationHistory = [];
+  pendingAttachments = [];
+  renderAttachmentsPreview();
   messagesContainer.innerHTML = '';
   messagesContainer.appendChild(welcome);
   welcome.style.display = 'flex';
   currentChatId = null;
   renderChatList();
   closeSidebar();
+  updateSendState();
   userInput.focus();
 }
 
 function saveCurrentChat() {
   if (conversationHistory.length === 0) return;
-  
-  const firstMsg = conversationHistory[0].parts[0].text;
-  const title = firstMsg.substring(0, 35) + (firstMsg.length > 35 ? '...' : '');
-  
+  const firstText = conversationHistory[0].parts.find(p => p.text)?.text || 'گفتگو با فایل';
+  const title = firstText.substring(0, 34) + (firstText.length > 34 ? '...' : '');
   let chat = chats.find(c => c.id === currentChatId);
-  if (!chat) {
-    chat = { id: Date.now(), title: title, messages: [], history: [] };
-    chats.unshift(chat);
-    currentChatId = chat.id;
-  }
-  
+  if (!chat) { chat = { id:Date.now(), title, messages:[], history:[] }; chats.unshift(chat); currentChatId = chat.id; }
   chat.messages = Array.from(messagesContainer.querySelectorAll('.message')).map(el => ({
     role: el.classList.contains('user') ? 'user' : 'ai',
-    text: el.querySelector('.message-text').textContent
+    text: el.querySelector('.message-text')?.textContent || ''
   }));
-  chat.history = [...conversationHistory];
-  
-  localStorage.setItem('nexai_chats', JSON.stringify(chats.slice(0, 20)));
+  chat.history = conversationHistory.map(m => ({
+    role: m.role,
+    parts: m.parts.filter(p => p.text).map(p => ({ text:p.text }))
+  }));
+  try { localStorage.setItem('nexai_gpt_style', JSON.stringify(chats.slice(0, 20))); } catch(e){}
   renderChatList();
 }
 
 function renderChatList() {
   chatList.innerHTML = '';
   if (chats.length === 0) {
-    chatList.innerHTML = '<div style="padding:16px 12px;font-size:12px;color:var(--text-muted);text-align:center;">هنوز گفتگویی ندارید</div>';
+    chatList.innerHTML = '<div style="padding:14px 12px;font-size:12px;color:var(--text-muted);text-align:center;">هنوز گفتگویی ثبت نشده</div>';
     return;
   }
   chats.forEach(chat => {
     const item = document.createElement('div');
     item.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '');
     item.innerHTML = `
-      <span>💬</span>
-      <span>${escapeHtml(chat.title)}</span>
-      <button class="chat-delete" title="حذف">🗑</button>
+      <span class="chat-title">${escapeHtml(chat.title)}</span>
+      <button class="chat-delete" title="حذف">${ICONS.trash}</button>
     `;
     item.addEventListener('click', (e) => {
-      if (e.target.classList.contains('chat-delete')) {
-        deleteChat(chat.id, e);
-      } else {
-        loadChat(chat.id);
-      }
+      if (e.target.closest('.chat-delete')) deleteChat(chat.id, e);
+      else loadChat(chat.id);
     });
     chatList.appendChild(item);
   });
@@ -797,9 +980,8 @@ function renderChatList() {
 
 function deleteChat(id, e) {
   e.stopPropagation();
-  if (!confirm('این گفتگو حذف شود؟')) return;
   chats = chats.filter(c => c.id !== id);
-  localStorage.setItem('nexai_chats', JSON.stringify(chats));
+  localStorage.setItem('nexai_gpt_style', JSON.stringify(chats));
   if (currentChatId === id) newChat();
   else renderChatList();
 }
@@ -807,35 +989,14 @@ function deleteChat(id, e) {
 function loadChat(id) {
   const chat = chats.find(c => c.id === id);
   if (!chat) return;
-  
   currentChatId = id;
   conversationHistory = [...chat.history];
   messagesContainer.innerHTML = '';
-  
-  chat.messages.forEach(m => {
-    const msgEl = document.createElement('div');
-    msgEl.className = `message ${m.role}`;
-    const avatar = m.role === 'user' ? '👤' : '⚡';
-    const name = m.role === 'user' ? 'شما' : 'NEXAI';
-    msgEl.innerHTML = `
-      <div class="message-avatar">${avatar}</div>
-      <div class="message-content">
-        <div class="message-name">${name}</div>
-        <div class="message-text">${formatText(escapeHtml(m.text))}</div>
-      </div>
-    `;
-    messagesContainer.appendChild(msgEl);
-  });
-  
+  chat.messages.forEach(m => addMessage(m.text, m.role));
   renderChatList();
   scrollToBottom();
   closeSidebar();
 }
-
-// ========================================================
-// Theme Toggle (ذخیره)
-// ========================================================
-// تم فعلی آبی سرمه‌ای است — اگر خواستی تم روشن اضافه کنم بگو
 </script>
 </body>
 </html>
